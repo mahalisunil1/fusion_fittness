@@ -206,7 +206,7 @@ export default function HomePage() {
     const initialSequence: SequenceStep[] = [
       {
         type: "hold",
-        duration: 6, // Final fine-tuned duration for cinematic stability
+        duration: isMobile ? 5 : 6, // Balanced for mobile stability
         onUpdate: (progress) => {
           // Phase split: 0–0.25 entrance, 0.25–0.85 rock-solid hold plateau, 0.85–1.0 smoke exit
           if (progress <= 0.25) {
@@ -274,10 +274,10 @@ export default function HomePage() {
           </div>
         ),
       },
-      { type: "transition", duration: 1.5, transitionMode: "cinematic" },
+      { type: "transition", duration: isMobile ? 1.2 : 1.5, transitionMode: "cinematic" },
       {
         type: "hold",
-        duration: 6, // Final fine-tuned duration
+        duration: isMobile ? 5 : 6, // Balanced for mobile
         onUpdate: (progress) => {
           // Phase split: 0–0.25 entrance, 0.25–0.85 hold plateau, 0.85–1.0 exit
           if (progress <= 0.25) {
@@ -361,12 +361,12 @@ export default function HomePage() {
           </div>
         ),
       },
-      { type: "transition", duration: 1, transitionMode: "displace", dispIndex: 1 },
+      { type: "transition", duration: isMobile ? 1.0 : 1, transitionMode: "displace", dispIndex: 1 },
       // --- PROGRAMS SEQUENCE ---
       ...PROGRAMS_DATA.map((prog, index) => [
         {
           type: "hold" as const,
-          duration: 5,
+          duration: isMobile ? 4.5 : 5,
           groupId: "programs",
           content: (progress: number) => (
             <ProgramsOverlay
@@ -380,7 +380,7 @@ export default function HomePage() {
           ? [
             {
               type: "transition" as const,
-              duration: 1.2,
+              duration: isMobile ? 1.1 : 1.2,
               groupId: "programs",
               transitionMode: "displace" as const,
               dispIndex: 0,
@@ -388,11 +388,11 @@ export default function HomePage() {
           ]
           : []),
       ]).flat(),
-      { type: "transition", duration: 1.2, transitionMode: "cinematic" },
+      { type: "transition", duration: isMobile ? 1.1 : 1.2, transitionMode: "cinematic" },
       // --- TRAINERS ---
       {
         type: "hold",
-        duration: 12,
+        duration: isMobile ? 10 : 12,
         onUpdate: (progress) => {
           if (progress <= 0.25) {
             if (tl3.current) tl3.current.progress(progress / 0.25);
@@ -406,11 +406,11 @@ export default function HomePage() {
           </div>
         ),
       },
-      { type: "transition", duration: 1.2, transitionMode: "displace", dispIndex: 1 },
+      { type: "transition", duration: isMobile ? 1.1 : 1.2, transitionMode: "displace", dispIndex: 1 },
       // --- TESTIMONIALS ---
       {
         type: "hold",
-        duration: 15,
+        duration: isMobile ? 12 : 15,
         onUpdate: (progress) => {
           if (progress <= 0.2) {
             const p = progress / 0.2;
@@ -432,17 +432,17 @@ export default function HomePage() {
         ),
       },
       // --- FOOTER ---
-      { type: "transition", duration: 1.2, transitionMode: "cinematic" },
+      { type: "transition", duration: isMobile ? 1.1 : 1.2, transitionMode: "cinematic" },
       {
         type: "hold",
-        duration: 4.0,
+        duration: isMobile ? 3.5 : 4.0,
         content: (p: number) => <Footer progress={p} />,
       },
     ];
 
     console.log("[HomePage] Setting sequence state");
     setSequenceState(initialSequence);
-  }, []);
+  }, [isMobile]);
 
   // 2. Build Timelines
   useLayoutEffect(() => {

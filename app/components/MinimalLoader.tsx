@@ -26,14 +26,11 @@ export default function MinimalLoader({
   const [isExiting, setIsExiting] = useState(false);
   const [shouldSkip, setShouldSkip] = useState(false);
 
-  // Check for loader suppression (internal navigation)
+  // Always show loader on mount for a fresh experience
   useLayoutEffect(() => {
-    const hasPlayed = sessionStorage.getItem("hasPlayedLoader");
-    if (hasPlayed === "true") {
-      setShouldSkip(true);
-      onComplete?.();
-    }
-  }, [onComplete]);
+    // We can still use sessionStorage for other things if needed, 
+    // but we won't skip the loader here.
+  }, []);
 
   // Toggle body loading state
   useLayoutEffect(() => {
@@ -127,18 +124,25 @@ export default function MinimalLoader({
       ref={containerRef}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black text-white overflow-hidden"
     >
-      <div 
+      <div
         ref={wrapperRef}
         className="flex flex-col items-center justify-center"
         style={{ opacity: 0, transform: "translateY(20px)" }}
       >
-        
-        {/* Signature Reveal Text */}
-        <div className="flex items-center justify-center font-['Dimica'] tracking-[0.5em] sm:tracking-[0.8em] leading-none text-xs sm:text-sm uppercase translate-x-[0.25em] sm:translate-x-[0.4em]">
+
+        {/* Signature Reveal Text — unified sizing via inline style so mobile = desktop */}
+        <div
+          className="flex items-center justify-center font-['Dimica'] leading-none uppercase"
+          style={{
+            fontSize: "clamp(11px, 2.5vw, 14px)",
+            letterSpacing: "0.7em",
+            transform: "translateX(0.35em)",
+          }}
+        >
           <span>F</span>
 
           <div ref={leftGridRef} className="grid" style={{ gridTemplateColumns: "0fr" }}>
-            <div className="overflow-hidden min-w-0 pr-[0.5em] sm:pr-[0.8em]">
+            <div className="overflow-hidden min-w-0" style={{ paddingRight: "0.7em" }}>
               <span ref={usionRef} style={{ opacity: 0 }}>USION</span>
             </div>
           </div>
@@ -152,8 +156,11 @@ export default function MinimalLoader({
           </div>
         </div>
 
-        {/* Centered Progress Bar */}
-        <div className="mt-12 w-48 sm:w-64 h-[1px] bg-white/10 overflow-hidden relative">
+        {/* Progress Bar — consistent width relative to viewport */}
+        <div
+          className="h-[1px] bg-white/10 overflow-hidden relative"
+          style={{ marginTop: "3rem", width: "clamp(160px, 30vw, 256px)" }}
+        >
           <div
             ref={progressRef}
             className="absolute top-0 left-0 h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.4)]"

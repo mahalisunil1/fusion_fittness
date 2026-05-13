@@ -616,20 +616,31 @@ const getDeviceCapabilities = (
 };
 
 const getOptimalImageUrl = (url: string, webpSupported: boolean): string => {
+  // Placeholder images — kept for dev/demo purposes
   if (url.includes("via.placeholder.com")) {
     return webpSupported
       ? url.replace("placeholder.com", "placeholder.com/webp")
       : url;
   }
+
+  // ── Local static assets (e.g. /sections/hero/hero_bg_opt.webp) ──────────
+  // These are served directly from /public with no image-optimisation pipeline.
+  // Appending ?fm=webp&q=85 does NOTHING for quality but DOES bust the browser
+  // cache on every page load, causing re-fetches and perceived blurriness on
+  // slow mobile connections. Return the path unchanged.
+  if (url.startsWith("/") && !url.startsWith("//")) {
+    return url;
+  }
+
+  // ── External CDN URLs — apply optimisation hints if supported ───────────
   try {
-    // Handle relative URLs by providing a base
     const base =
       typeof window !== "undefined"
         ? window.location.origin
         : "http://localhost";
     const urlObj = new URL(url, base);
     if (webpSupported) urlObj.searchParams.set("fm", "webp");
-    urlObj.searchParams.set("q", "85");
+    urlObj.searchParams.set("q", "90");
     return urlObj.toString();
   } catch {
     return url;
@@ -2244,9 +2255,9 @@ function ThreeTransitionEngineContent({
     };
   }, []);
 
-  // Show loading state during SSR
+  // Show loading state during initial render (until hydration)
   if (!isClient) {
-    return <LoadingFallback />;
+    return suppressLoader ? null : <LoadingFallback />;
   }
 
   // Guard: need at least 2 images for transitions

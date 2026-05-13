@@ -120,7 +120,7 @@ export function NavBar() {
           <div className="overflow-hidden">
             <Link
               href="/"
-              className="nav-logo nav-reveal inline-block font-sans font-light text-lg sm:text-xl tracking-[0.4em] whitespace-nowrap uppercase opacity-90 hover:opacity-100 transition-opacity"
+              className="nav-logo nav-reveal inline-block font-sans font-light text-[13px] sm:text-xl tracking-[0.15em] sm:tracking-[0.4em] whitespace-nowrap uppercase opacity-90 hover:opacity-100 transition-opacity"
             >
               Fusion Fitness
             </Link>
@@ -183,10 +183,10 @@ export function NavBar() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className={`nav-reveal flex items-center gap-2 rounded-full border px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.25em] ${isHome ? "border-white/30 text-white/80" : "border-black/20 text-black/70"}`}
+              className={`nav-reveal flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-[12px] font-semibold uppercase tracking-[0.15em] sm:tracking-[0.25em] ${isHome ? "border-white/30 text-white/80" : "border-black/20 text-black/70"}`}
             >
               Menu
-              <span className="flex h-4 w-4 flex-col justify-center gap-1">
+              <span className="flex h-3.5 w-3.5 flex-col justify-center gap-[3px]">
                 <span className={`h-[1px] w-full ${isHome ? "bg-white/80" : "bg-black/60"}`} />
                 <span className={`h-[1px] w-full ${isHome ? "bg-white/80" : "bg-black/60"}`} />
               </span>
