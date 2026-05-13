@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Dimica';
+    src: url('/fonts/dimica/Dimica-Light.otf') format('opentype');
+    font-weight: 100 400;
+    /* Map the Light font to a range of light weights */
+    font-style: normal;
+    font-display: swap;
+}
+
+
+:root {
+    --background: #f6f5f1;
+    --foreground: #0b0b10;
+    --font-dimica: 'Dimica', sans-serif;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-dimica), var(--font-neue-haas-display), var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --font-neue-haas: var(--font-neue-haas-display);
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: var(--background, #f6f5f1);
+    color: var(--foreground, #0b0b10);
+    font-family: var(--font-dimica), var(--font-neue-haas-display), var(--font-geist-sans),
+        Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    /* Adjusted to regular weight for better visual presence */
+    margin: 0;
+
+    /* IMPORTANT: allow GSAP scroll */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Premium immersive scrollbar */
+body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(125, 211, 252, 0.7) rgba(255, 255, 255, 0.04);
+}
+
+body::-webkit-scrollbar {
+    width: 2px;
+}
+
+body::-webkit-scrollbar-track {
+    background: transparent;
+    box-shadow: none;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgb(6, 182, 212), rgb(59, 130, 246));
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgb(34, 211, 238), rgb(96, 165, 250));
+}
+
+@keyframes reveal-up {
+    0% {
+        transform: translateY(110%);
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes reveal-left {
+    0% {
+        transform: translateX(0%);
+        opacity: 1;
+        filter: blur(10px);
+    }
+
+    100% {
+        transform: translateX(-110%);
+        opacity: 0;
+        filter: blur(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes scale-x-reveal {
+    0% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    100% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+.animate-shine {
+    animation: shine 1.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-30%);
+    }
+
+    100% {
+        transform: translateX(30%);
+    }
+}
+
+.animate-reveal-up {
+    animation: reveal-up 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.animate-reveal-up-slow {
+    animation: reveal-up 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.animate-slide-left-slow {
+    animation: reveal-left 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.animate-scale-x-reveal {
+    animation: scale-x-reveal 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Navigation Initial State (Hidden for GSAP Reveal) */
+.nav-root {
+    opacity: 0;
+    /* transform: translate(-50%, -10px); */
+    pointer-events: none;
+}
+
+/* Premium Enhancement Utilities */
+.text-shine {
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.8) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: textShine 4s linear infinite;
+    display: inline-block;
+}
+
+@keyframes textShine {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.performance-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+.scroll-explore {
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(10px);
+        opacity: 1;
+    }
+}
+
+.glass-badge {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* About Section Enhancements */
+.about-divider-vertical {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.2) 80%, transparent);
+    height: 100%;
+}
+
+.stat-tile {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    transition: transform 0.4s ease;
+    width: 170px;
+    /* Reduced width */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-tile:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-family: var(--font-neue-haas-display), sans-serif;
+    font-size: 2.25rem;
+    /* Slightly smaller font */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: white;
+}
+
+.stat-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 0.5rem;
+}
+
+.stat-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+}
+
+/* Utilities */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
