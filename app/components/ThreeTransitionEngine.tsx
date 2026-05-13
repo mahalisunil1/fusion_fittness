@@ -1844,7 +1844,7 @@ function ThreeTransitionEngineContent({
                 );
               }
 
-              if (isLastInGroup) {
+              if (isLastInGroup && nextHold) {
                 tl.to(groupSelector, { autoAlpha: 0, duration: 0.5 });
               }
             } else {

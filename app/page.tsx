@@ -277,18 +277,18 @@ export default function HomePage() {
       { type: "transition", duration: isMobile ? 1.2 : 1.5, transitionMode: "cinematic" },
       {
         type: "hold",
-        duration: isMobile ? 5 : 6, // Balanced for mobile
+        duration: isMobile ? 8 : 10, // Increased for much better readability
         onUpdate: (progress) => {
-          // Phase split: 0–0.25 entrance, 0.25–0.85 hold plateau, 0.85–1.0 exit
-          if (progress <= 0.25) {
-            const p = progress / 0.25;
+          // Phase split: 0–0.15 entrance, 0.15–0.90 hold plateau (expanded), 0.90–1.0 exit
+          if (progress <= 0.15) {
+            const p = progress / 0.15;
             if (tl2.current) tl2.current.progress(p);
             if (exitTl2.current) exitTl2.current.progress(0);
-          } else if (progress <= 0.85) {
+          } else if (progress <= 0.90) {
             if (tl2.current) tl2.current.progress(1);
             if (exitTl2.current) exitTl2.current.progress(0);
           } else {
-            const exitP = (progress - 0.85) / 0.15;
+            const exitP = (progress - 0.90) / 0.10;
             if (tl2.current) tl2.current.progress(1);
             if (exitTl2.current) exitTl2.current.progress(exitP);
           }

@@ -61,15 +61,15 @@ export default function AboutStatsMobileRail({
                 className="flex gap-6 will-change-transform py-6"
                 style={{ transform: `translateX(${translateX}px)` }}
             >
-                <div className="stat-tile flex-shrink-0 !w-[170px] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col justify-center">
+                <div className="stat-tile flex-shrink-0 !w-[170px] p-4">
                     <div className="stat-number active-members-glow" ref={activeMembersRef}>0</div>
                     <div className="stat-label">Active Members</div>
                 </div>
-                <div className="stat-tile flex-shrink-0 !w-[170px] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col justify-center">
+                <div className="stat-tile flex-shrink-0 !w-[170px] p-4">
                     <div className="stat-number trainers-glow" ref={trainersRef}>0</div>
                     <div className="stat-label">Certified Trainers</div>
                 </div>
-                <div className="stat-tile flex-shrink-0 !w-[170px] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col justify-center">
+                <div className="stat-tile flex-shrink-0 !w-[170px] p-4">
                     <div className="stat-number transformations-glow" ref={transformationsRef}>0</div>
                     <div className="stat-label">Success Stories</div>
                 </div>

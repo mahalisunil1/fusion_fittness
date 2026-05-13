@@ -222,23 +222,24 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .stat-tile {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 10, 10, 0.45);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1.5rem;
-    border-radius: 1.25rem;
-    transition: transform 0.4s ease;
+    border-radius: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
     width: 170px;
-    /* Reduced width */
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
 .stat-tile:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-5px);
+    background: rgba(20, 20, 20, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
 .stat-number {
